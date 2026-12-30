@@ -2,10 +2,10 @@
 
 | Workflow | What it refreshes | Schedule (UTC) |
 |---|---|---|
-| `update-profile.yml` | Followers, repository count, commit timeline | every 6 hours |
-| `monthly-activity.yml` | Current month chart and where the commits went | daily at 18:35 (00:05 India) and on the 1st |
-| `repository-sync.yml` | Featured projects, other recent repositories, SAP list | every 8 hours |
-| `refresh-stats.yml` | Year of contributions, streaks, languages | twice a day |
+| `update-profile.yml` | Followers, repository count, latest commits, public activity | every 6 hours |
+| `monthly-activity.yml` | Current month chart and table, six-month trend | daily at 18:35 (00:05 India) and on the 1st |
+| `repository-sync.yml` | Recent and new repositories, featured projects, SAP list | every 8 hours |
+| `refresh-stats.yml` | Statistics, streaks, languages, milestones, contribution graph | twice a day |
 
 All four also run when you push `README.md`, `profile.json` or `scripts/` to `main`, and from
 **Actions > (workflow) > Run workflow**.
@@ -19,9 +19,9 @@ picks it up, so expect a delay of a few hours. No personal access token is neede
   `no_live` drops the Live link, `descriptions` overrides the GitHub description.
   `count_only_languages` limits which languages are counted for a repository that has installed
   libraries committed in it (`selenium_method`, `aiot-smart-home`).
-  A new repository needs a description (on GitHub or here) to be featured. `titles` sets display names.
+  A new repository needs a description (on GitHub or here) to be featured.
 - `README.md`: edit anything **outside** `<!--name:start-->` and `<!--name:end-->` markers.
-  The introduction and Toolbox are hand written. Colours are in `THEMES` in `scripts/update_profile.py`.
+  About me, Tech stack and Currently learning are hand written.
 
 ## If something goes wrong
 
@@ -30,8 +30,8 @@ picks it up, so expect a delay of a few hours. No personal access token is neede
   and that no branch rule blocks `github-actions[bot]` on `main`.
 - GitHub can disable schedules in a public repository after 60 days without activity.
   Re-enable them from the Actions tab.
-- Every chart is a file in this repository, in a light and a dark version. Only the profile picture
-  is loaded from GitHub.
+- Cards are files in this repository, so they keep working if a third party is down. Only the
+  technology badges (shields.io) and the view counter (komarev.com) come from outside.
 
 ## Test locally
 
