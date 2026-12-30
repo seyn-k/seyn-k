@@ -131,9 +131,9 @@ I'm Senthil, a developer with a B.Tech in Artificial Intelligence and Data Scien
 | [duchamp-tracker](https://github.com/seyn-k/duchamp-tracker) | 20 |
 | [vision-board](https://github.com/seyn-k/vision-board) | 14 |
 | [xo-after-dark](https://github.com/seyn-k/xo-after-dark) | 8 |
-| [discover-hosur](https://github.com/seyn-k/discover-hosur) | 4 |
 | [resume-builder](https://github.com/seyn-k/resume-builder) | 4 |
-| [tesla_roadster](https://github.com/seyn-k/tesla_roadster) | 2 |
+| [discover-hosur](https://github.com/seyn-k/discover-hosur) | 4 |
+| [weather](https://github.com/seyn-k/weather) | 1 |
 
 **Six-month trend**
 
@@ -144,7 +144,7 @@ I'm Senthil, a developer with a B.Tech in Artificial Intelligence and Data Scien
 | Sep 2026 | 0 |  |
 | Oct 2026 | 0 |  |
 | Nov 2026 | 0 |  |
-| Dec 2026 | 65 | ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇ |
+| Dec 2026 | 66 | ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇ |
 <!--month:end-->
 
 <img src="assets/divider.svg" width="100%" alt="" />
