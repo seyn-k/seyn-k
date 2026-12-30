@@ -388,6 +388,12 @@ def main():
     else:
         config["pages"] = data.get("pages", [])
 
+    # Repositories with committed libraries: count only the listed languages.
+    for repo in data["repositories"]["nodes"]:
+        keep = config.get("count_only_languages", {}).get(repo["name"])
+        if keep is not None:
+            repo["languages"]["edges"] = [e for e in repo["languages"]["edges"] if e["node"]["name"] in keep]
+
     readme_path = ROOT / "README.md"
     readme = readme_path.read_text()
     files = {}

@@ -17,6 +17,8 @@ picks it up, so expect a delay of a few hours. No personal access token is neede
 
 - `profile.json`: `exclude` hides repositories, `pinned` keeps them first in Featured projects,
   `no_live` drops the Live link, `descriptions` overrides the GitHub description.
+  `count_only_languages` limits which languages are counted for a repository that has installed
+  libraries committed in it (`selenium_method`, `aiot-smart-home`).
   A new repository needs a description (on GitHub or here) to be featured.
 - `README.md`: edit anything **outside** `<!--name:start-->` and `<!--name:end-->` markers.
   About me, Tech stack and Currently learning are hand written.
