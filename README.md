@@ -26,7 +26,7 @@ A scrapbook for goals: photographs, paper notes and tape on one page.<br>
 ### [Duchamp Tracker](https://github.com/seyn-k/duchamp-tracker)
 
 Watches HyperOS builds for the POCO X6 Pro 5G across regions, so I don't have to.<br>
-<sub>JavaScript · HTML · <a href="https://seyn-k.github.io/duchamp-tracker/">visit&nbsp;↗</a></sub>
+<sub>HTML · JavaScript · <a href="https://seyn-k.github.io/duchamp-tracker/">visit&nbsp;↗</a></sub>
 
 ### [XO After Dark](https://github.com/seyn-k/xo-after-dark)
 
