@@ -47,7 +47,7 @@ A personal listening archive, made as an unofficial fan project.<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/month-dark.svg"><img src="assets/month-light.svg" width="100%" alt="Contributions for each day of the current month"></picture>
 
 <!--month:start-->
-Most of it went into [duchamp-tracker](https://github.com/seyn-k/duchamp-tracker) <sub>20</sub> · [vision-board](https://github.com/seyn-k/vision-board) <sub>14</sub> · [xo-after-dark](https://github.com/seyn-k/xo-after-dark) <sub>8</sub> · [discover-hosur](https://github.com/seyn-k/discover-hosur) <sub>4</sub>
+Most of it went into [duchamp-tracker](https://github.com/seyn-k/duchamp-tracker) <sub>20</sub> · [vision-board](https://github.com/seyn-k/vision-board) <sub>14</sub> · [xo-after-dark](https://github.com/seyn-k/xo-after-dark) <sub>8</sub> · [resume-builder](https://github.com/seyn-k/resume-builder) <sub>4</sub>
 <!--month:end-->
 
 <br>
