@@ -53,19 +53,21 @@ Most of it went into [duchamp-tracker](https://github.com/seyn-k/duchamp-tracker
 <br>
 
 <!--commits:start-->
-<sub>24 December 2026</sub>
+<sub>29 December 2026</sub>
 
-> [Share a board through a view-only link](https://github.com/seyn-k/vision-board/commit/31cb2dbdc06d51a48c0bd20ce5f205f159a4be19) <sub>vision-board</sub>
->
-> [Clear shared vision board photos when an account is deleted](https://github.com/seyn-k/resume-builder/commit/e94c93e51b088a8f65b4605bae5948dd7afb36fc) <sub>resume-builder</sub>
+> [Add the Beyond The Weeknd collaborations section and a full album](https://github.com/seyn-k/xo-after-dark/commit/6b08c4dd1c398e4fcaf063011add4f1217a22e42) <sub>xo-after-dark</sub>
 
-<sub>23 December 2026</sub>
+<sub>26 December 2026</sub>
 
-> [Fit the editor tabs and page preview on small laptops](https://github.com/seyn-k/resume-builder/commit/e588b37de232b4d894c61de32c56ee0cd661a84c) <sub>resume-builder</sub>
+> [Add The Idol to the album gallery](https://github.com/seyn-k/xo-after-dark/commit/5fbe75896d37f16160aebb8d6503016570b5ac4c) <sub>xo-after-dark</sub>
+
+<sub>25 December 2026</sub>
+
+> [Load the next song in advance for quicker song changes](https://github.com/seyn-k/xo-after-dark/commit/ebe4ff05fcc92125815adbd6e3c9c8fedcd24ac1) <sub>xo-after-dark</sub>
 >
-> [Type on the page, make templates more distinct and tidy the phone editor](https://github.com/seyn-k/resume-builder/commit/da0ac604b7d6682faad728f8e9266af94864f2c4) <sub>resume-builder</sub>
+> [Tighten the space between the eras and mood sections](https://github.com/seyn-k/xo-after-dark/commit/57f7057075045f57cab8646fe98852d828a07a58) <sub>xo-after-dark</sub>
 >
-> [Link to the resume builder from the home page](https://github.com/seyn-k/vision-board/commit/0e1a846935dfe50071b4cc05de322e106c9deef2) <sub>vision-board</sub>
+> [Show a still while hero footage loads](https://github.com/seyn-k/xo-after-dark/commit/5feb3ca523c71179dbb43678387fe5ef34431493) <sub>xo-after-dark</sub>
 <!--commits:end-->
 
 <br>
