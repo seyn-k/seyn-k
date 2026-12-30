@@ -17,7 +17,6 @@ import re
 import sys
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from html import escape
 from zoneinfo import ZoneInfo
@@ -25,11 +24,14 @@ from zoneinfo import ZoneInfo
 USER = "seyn-k"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TZ = ZoneInfo("Asia/Kolkata")
-BG, BORDER, PINK, VIOLET, TEXT, MUTED = "#0d0b14", "#2a2140", "#ff2e93", "#8b5cf6", "#ece9f5", "#9a93ad"
-LEVELS = ["#1b1628", "#4a1942", "#86205f", "#c4267a", "#ff2e93"]
+# Warm editorial palette: one set for GitHub's light theme, one for dark. Backgrounds stay transparent.
+THEMES = {
+    "light": {"ink": "#2b2a27", "muted": "#77736a", "rule": "#e6e1d6", "accent": "#c2674a"},
+    "dark": {"ink": "#f1eee6", "muted": "#a39e93", "rule": "#37342f", "accent": "#d9825f"},
+}
 HIDDEN_LANGS = {"Jupyter Notebook"}  # notebook output would swamp the byte counts
-FONT = "font-family:'Segoe UI',Ubuntu,Helvetica,Arial,sans-serif"
-MONO = "font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
+SERIF = "font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif"
+SANS = "font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
 
 QUERY = """
 query($user:String!,$from:DateTime!,$to:DateTime!){ user(login:$user){
@@ -80,34 +82,21 @@ def request(url, payload=None, attempts=4):
         time.sleep(max(wait, 1))
 
 
-def fetch(now, need_events):
+def fetch(now):
     start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
     variables = {"user": USER, "from": start.isoformat(), "to": now.isoformat()}
     data = request("https://api.github.com/graphql", {"query": QUERY, "variables": variables})["data"]["user"]
-    data["events"] = None
-    if need_events:
-        try:  # nice to have: the old section is kept if this fails
-            data["events"] = request(f"https://api.github.com/users/{urllib.parse.quote(USER)}/events/public?per_page=100")
-        except Exception as err:
-            log.warning("events unavailable, keeping the previous section: %s", err)
     return data
 
 
 def svg(w, h, body, label, css=""):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}">'
-            f'<title>{escape(label)}</title><style>text{{{FONT}}}{css}'
-            '@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>'
-            f'<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="{PINK}"/><stop offset="1" stop-color="{VIOLET}"/></linearGradient></defs>'
-            f'{body}</svg>\n')
+            f'<title>{escape(label)}</title><style>text{{{SANS}}}.serif{{{SERIF}}}'
+            '.fade{animation:fade 1.4s ease-out both}@keyframes fade{from{opacity:0}}'
+            f'{css}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>{body}</svg>\n')
 
 
-def card(w, h, title, body, css=""):
-    return svg(w, h, f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="12" fill="{BG}" stroke="{BORDER}"/>'
-                     f'<rect x="20" y="20" width="4" height="16" rx="2" fill="url(#g)"/>'
-                     f'<text x="34" y="33" font-size="15" font-weight="600" fill="{TEXT}">{escape(title)}</text>{body}', title, css)
-
-
-def text(x, y, s, size=13, fill=MUTED, extra=""):
+def text(x, y, s, size, fill, extra=""):
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" {extra}>{escape(str(s))}</text>'
 
 
@@ -140,68 +129,73 @@ def languages(repos):
     return sorted(total.items(), key=lambda kv: -kv[1][0])
 
 
-def tiles(items, w=420):
-    out = []
-    for i, (value, label) in enumerate(items):
-        x, y = 20 + (i % 2) * 194, 54 + (i // 2) * 66
-        out.append(f'<rect x="{x}" y="{y}" width="186" height="58" rx="8" fill="#151122"/>'
-                   + text(x + 14, y + 28, value, 22, PINK, 'font-weight="700"') + text(x + 14, y + 47, label, 11))
-    return "".join(out)
+def month_svg(c, days, key, label, total):
+    mine = [(d, n) for d, n in days if d[:7] == key]
+    year, month = map(int, key.split("-"))
+    length = (dt.date(year + month // 12, month % 12 + 1, 1) - dt.date(year, month, 1)).days
+    counts = {int(d[8:]): n for d, n in mine}
+    peak = max(counts.values(), default=0) or 1
+    step = 720 / length
+    body = [text(0, 18, label, 17, c["ink"], 'class="serif"'),
+            text(720, 18, f"{total} contribution{'s' if total != 1 else ''}", 13, c["muted"], 'text-anchor="end"'),
+            f'<line x1="0" x2="720" y1="92.5" y2="92.5" stroke="{c["rule"]}"/>']
+    for day in range(1, length + 1):
+        x, n = (day - .5) * step, counts.get(day, 0)
+        if n:
+            h = 6 + 46 * n / peak
+            body.append(f'<line class="fade" style="animation-delay:{day*.025:.2f}s" x1="{x:.1f}" x2="{x:.1f}" y1="{92-h:.1f}" y2="92" stroke="{c["accent"]}" stroke-width="5" stroke-linecap="round"/>')
+        else:
+            body.append(f'<circle cx="{x:.1f}" cy="92.5" r="1.5" fill="{c["muted"]}" opacity=".6"/>')
+    for day in (1, 8, 15, 22, length):
+        body.append(text(f"{(day - .5) * step:.1f}", 112, day, 11, c["muted"], 'text-anchor="middle"'))
+    return svg(720, 120, "".join(body), f"{label}: {total} contributions")
 
 
-def language_card(langs):
-    top = langs[:6]
-    whole = sum(v[0] for _, v in langs) or 1
-    body, x = ['<clipPath id="c"><rect x="20" y="54" width="380" height="10" rx="5"/></clipPath><g clip-path="url(#c)"><rect x="20" y="54" width="380" height="10" fill="#1b1628"/>'], 20.0
-    for _, (size, color) in top:
-        width = 380 * size / whole
-        body.append(f'<rect x="{x:.1f}" y="54" width="{width:.1f}" height="10" fill="{color}"/>')
-        x += width
-    body.append("</g>")
-    for i, (name, (size, color)) in enumerate(top):
-        cx, cy = 26 + (i % 2) * 194, 94 + (i // 2) * 32
-        body.append(f'<circle cx="{cx}" cy="{cy-4}" r="5" fill="{color}"/>' + text(cx + 12, cy, name, 12, TEXT)
-                    + text(cx + 166, cy, f"{100*size/whole:.1f}%", 12, MUTED, 'text-anchor="end"'))
-    return card(420, 188, "Most used languages", "".join(body))
-
-
-def graph_card(weeks, total):
+def year_svg(c, weeks, summary):
     peak = max((d["contributionCount"] for w in weeks for d in w["contributionDays"]), default=0) or 1
     body, last_month, last_x = [], None, -99
     for i, week in enumerate(weeks[-53:]):
-        x = 40 + i * 15
+        x = 2 + i * 13.55
         first = dt.date.fromisoformat(week["contributionDays"][0]["date"])
         if first.month != last_month:
-            if x - last_x > 36 and last_month is not None:
-                body.append(text(x, 60, first.strftime("%b"), 11))
+            if last_month is not None and x - last_x > 34:
+                body.append(text(f"{x:.1f}", 12, f"{first:%b}", 11, c["muted"]))
                 last_x = x
             last_month = first.month
         for day in week["contributionDays"]:
             row = (dt.date.fromisoformat(day["date"]).weekday() + 1) % 7
             n = day["contributionCount"]
-            level = 0 if not n else min(4, 1 + int(3 * (n / peak) ** .5))
-            anim = f' class="on" style="animation-delay:{i*.06:.2f}s"' if n else ""
-            body.append(f'<rect x="{x}" y="{70+row*15}" width="11" height="11" rx="2.5" fill="{LEVELS[level]}"{anim}/>')
-    body.append(text(850 - 24, 33, f"{total} contributions in the last year", 12, MUTED, 'text-anchor="end"'))
-    css = ".on{animation:pulse 5s ease-in-out infinite}@keyframes pulse{0%,12%,100%{opacity:1}6%{opacity:.35}}"
-    return card(850, 192, "Contribution graph", "".join(body), css)
+            cx, cy = x + 5, 28 + row * 13.5
+            if n:
+                opacity = .4 + .6 * (n / peak) ** .5
+                body.append(f'<circle class="fade" style="animation-delay:{i*.02:.2f}s" cx="{cx:.1f}" cy="{cy}" r="4.5" fill="{c["accent"]}" opacity="{opacity:.2f}"/>')
+            else:
+                body.append(f'<circle cx="{cx:.1f}" cy="{cy}" r="2" fill="{c["rule"]}"/>')
+    body.append(text(0, 138, summary, 13, c["muted"]))
+    return svg(720, 146, "".join(body), "Contributions over the last year. " + summary)
 
 
-def month_card(days, month_name, total):
-    mine = [(d, n) for d, n in days if d[:7] == month_name[0]]
-    peak = max((n for _, n in mine), default=0) or 1
-    step = 800 / max(len(mine), 1)
-    body = []
-    for i, (date, n) in enumerate(mine):
-        x, h = 26 + i * step, max(3, 90 * n / peak)
-        fill = "url(#g)" if n else LEVELS[0]
-        body.append(f'<rect class="bar" style="animation-delay:{i*.03:.2f}s" x="{x:.1f}" y="{160-h:.1f}" width="{step-6:.1f}" height="{h:.1f}" rx="3" fill="{fill}"/>')
-        if n:
-            body.append(text(f"{x+(step-6)/2:.1f}", f"{154-h:.1f}", n, 10, TEXT, 'text-anchor="middle"'))
-        body.append(text(f"{x+(step-6)/2:.1f}", 176, int(date[8:]), 10, MUTED, 'text-anchor="middle"'))
-    body.append(text(826, 33, f"{total} contributions", 12, MUTED, 'text-anchor="end"'))
-    css = ".bar{transform-box:fill-box;transform-origin:bottom;animation:grow .7s ease-out both}@keyframes grow{from{transform:scaleY(0)}}"
-    return card(850, 192, f"{month_name[1]}, day by day", "".join(body), css)
+def languages_svg(c, langs):
+    top = langs[:5]
+    whole = sum(v[0] for _, v in langs) or 1
+    shares = [(name, size / whole) for name, (size, _) in top]
+    if len(langs) > len(top):
+        shares.append(("Other", 1 - sum(p for _, p in shares)))
+    body, x = [], 0.0
+    for i, (name, part) in enumerate(shares):
+        width = 720 * part
+        body.append(f'<rect class="fade" x="{x:.1f}" y="0" width="{max(width - 2, 1):.1f}" height="6" rx="3" fill="{c["accent"]}" opacity="{1 - i * .16:.2f}"/>')
+        x += width
+    for i, (name, part) in enumerate(shares):
+        lx = (i % 3) * 250
+        ly = 30 + (i // 3) * 22
+        body.append(f'<circle cx="{lx+4}" cy="{ly-4}" r="4" fill="{c["accent"]}" opacity="{1 - i * .16:.2f}"/>'
+                    f'<text x="{lx+16}" y="{ly}" font-size="13" fill="{c["ink"]}">{escape(name)}<tspan dx="8" fill="{c["muted"]}">{100*part:.1f}%</tspan></text>')
+    return svg(720, 60, "".join(body), "Languages in public code: " + ", ".join(f"{n} {100*p:.0f}%" for n, p in shares))
+
+
+def themed(name, draw, *args):
+    return {f"{name}-{theme}.svg": draw(colours, *args) for theme, colours in THEMES.items()}
 
 
 def replace_block(readme, tag, content):
@@ -240,35 +234,19 @@ def profile_section(data, config, now):
             if (user.get("login") or "").lower() == USER.lower():
                 commits.append((local(c["committedDate"]), r["name"], c))
     commits.sort(key=lambda item: item[0], reverse=True)
-    rows = [f"- [{md_link(c['messageHeadline'])}]({c['url']}) in **{name}** <sub>{when:%d %b}</sub>"
-            for when, name, c in commits[:6]]
-    blocks = {
-        "counts": f"<b>{data['followers']['totalCount']}</b> followers · <b>{data['publicRepos']['totalCount']}</b> public repositories",
-        "commits": "\n".join(rows) or "_No recent public commits._",
-    }
-    if data["events"] is not None:
-        blocks["events"] = events_list(data["events"], config)
-    return {}, blocks
-
-
-def events_list(events, config):
-    seen, rows = set(), []
-    for e in sorted(events, key=lambda e: e["created_at"], reverse=True):
-        name = e["repo"]["name"].split("/", 1)[1]
-        kind, payload = e["type"], e.get("payload") or {}
-        if name in {USER, *config["exclude"]}:
-            continue
-        verb = {"PushEvent": "Pushed code to", "PublicEvent": "Made public:", "ReleaseEvent": "Published a release of",
-                "ForkEvent": "Forked", "WatchEvent": "Starred", "PullRequestEvent": "Worked on a pull request in",
-                "IssuesEvent": "Worked on an issue in"}.get(kind)
-        if kind == "CreateEvent" and payload.get("ref_type") in ("repository", "branch"):
-            verb = "Created a repository or branch in"
-        when = local(e["created_at"])
-        key = (verb, e["repo"]["name"], when.date())
-        if verb and key not in seen:
-            seen.add(key)
-            rows.append(f"- {verb} [{md(e['repo']['name'])}](https://github.com/{e['repo']['name']}) <sub>{when:%d %b}</sub>")
-    return "\n".join(rows[:6]) or "_No recent public activity._"
+    lines, day = [], None
+    for when, name, c in commits[:5]:
+        if when.date() != day:
+            if day:
+                lines.append("")
+            day = when.date()
+            lines += [f"<sub>{when.day} {when:%B %Y}</sub>", ""]
+        else:
+            lines.append(">")
+        lines.append(f"> [{md_link(c['messageHeadline'])}]({c['url']}) <sub>{md(name)}</sub>")
+    counts = (f"<sub>{data['publicRepos']['totalCount']} public repositories · "
+              f"{data['followers']['totalCount']} followers</sub>")
+    return {}, {"commits": "\n".join(lines) or "_No recent public commits._", "counts": counts}
 
 
 def calendar_days(data):
@@ -276,90 +254,61 @@ def calendar_days(data):
     return sorted((d["date"], d["contributionCount"]) for w in weeks for d in w["contributionDays"])
 
 
+def picture(name, alt):
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
+            f'<img src="assets/{name}-light.svg" width="100%" alt="{alt}"></picture>')
+
+
 def activity_section(data, config, now):
-    days = calendar_days(data)
     month = data["month"]
-    month_total = month["contributionCalendar"]["totalContributions"]
-    label = now.strftime("%B %Y")
     ranked = sorted((c for c in month["commitContributionsByRepository"]
                      if not c["repository"]["isPrivate"] and c["repository"]["name"] not in {USER, *config["exclude"]}),
-                    key=lambda c: -c["contributions"]["totalCount"])[:6]
+                    key=lambda c: -c["contributions"]["totalCount"])[:4]
     if ranked:
-        rows = [f"**{label}: where the commits went**", "", "| Repository | Commits |", "|:--|--:|"]
-        rows += [f"| [{md(c['repository']['name'])}]({c['repository']['url']}) | {c['contributions']['totalCount']} |" for c in ranked]
+        line = "Most of it went into " + " · ".join(
+            f"[{md(c['repository']['name'])}]({c['repository']['url']}) <sub>{c['contributions']['totalCount']}</sub>" for c in ranked)
     else:
-        rows = [f"_No public commits yet in {label}. New ones will appear here._"]
-
-    totals = {}
-    for date, n in days:
-        totals[date[:7]] = totals.get(date[:7], 0) + n
-    year, mon = now.year, now.month
-    recent = []
-    for _ in range(6):
-        recent.append(f"{year}-{mon:02d}")
-        year, mon = (year, mon - 1) if mon > 1 else (year - 1, 12)
-    peak = max((totals.get(k, 0) for k in recent), default=0) or 1
-    rows += ["", "**Six-month trend**", "", "| Month | Contributions | |", "|:--|--:|:--|"]
-    for key in reversed(recent):
-        n = totals.get(key, 0)
-        bar = "▇" * max(1 if n else 0, round(20 * n / peak))
-        rows.append(f"| {dt.date.fromisoformat(key + '-01'):%b %Y} | {n} | {bar} |")
-    svgs = {"month.svg": month_card(days, (now.strftime("%Y-%m"), label), month_total)}
-    return svgs, {"month": "\n".join(rows)}
+        line = f"A fresh page: no public commits yet in {now:%B}."
+    svgs = themed("month", month_svg, calendar_days(data), f"{now:%Y-%m}", f"{now:%B %Y}",
+                  month["contributionCalendar"]["totalContributions"])
+    return svgs, {"month": line}
 
 
 def repos_section(data, config, now):
     repos = listed(data["repositories"]["nodes"], config)
-    recent = [f"- [**{md(r['name'])}**]({r['url']}){' · ' + about(r, config) if about(r, config) else ''}"
-              f" <sub>updated {local(r['pushedAt']):%d %b %Y}</sub>" for r in repos[:5]]
-    new = sorted((r for r in repos if (now - local(r["createdAt"])).days <= 30), key=lambda r: r["createdAt"], reverse=True)
-    fresh = " · ".join(f"[{md(r['name'])}]({r['url']})" for r in new[:8])
-
-    # Featured: pinned names first, then whatever was pushed most recently and has a description.
+    # Pinned first, then the most recently pushed repositories that have a description.
     pinned = [r for name in config["pinned"] for r in repos if r["name"] == name]
-    featured = (pinned + [r for r in repos if r not in pinned and about(r, config)])[:6]
-    table = ["| Project | What it does | Languages | Links |", "|:--|:--|:--|:--|"]
+    featured = (pinned + [r for r in repos if r not in pinned and about(r, config)])[:4]
+    blocks = []
     for r in featured:
         langs = sorted(r["languages"]["edges"], key=lambda e: -e["size"])[:2]
-        names = ", ".join(e["node"]["name"] for e in langs if e["node"]["name"] not in HIDDEN_LANGS)
-        links = f"[Code]({r['url']})"
+        meta = [e["node"]["name"] for e in langs if e["node"]["name"] not in HIDDEN_LANGS]
         live = r["homepageUrl"] or (f"https://{USER}.github.io/{r['name']}/" if r["name"] in config["pages"] else "")
         if live.startswith("https://") and r["name"] not in config["no_live"]:
-            links += f" · [Live]({live})"
-        table.append(f"| **{md(r['name'])}** | {about(r, config)} | {names} | {links} |")
+            meta.append(f'<a href="{escape(live)}">visit&nbsp;↗</a>')
+        title = md(config["titles"].get(r["name"], r["name"]))
+        blocks.append(f"### [{title}]({r['url']})\n\n{about(r, config)}<br>\n<sub>{' · '.join(meta)}</sub>")
 
     sap = [r for r in repos if (r["primaryLanguage"] or {}).get("name", "").startswith("ABAP")]
+    others = [r for r in repos if r not in featured and r not in sap][:5]
+    also = " · ".join(f"[{md(config['titles'].get(r['name'], r['name']))}]({r['url']})" for r in others)
+    tail = [f"**Also lately** &nbsp; {also}"] if also else []
     if sap:
-        table += ["", "**SAP ABAP practice:** " + " · ".join(f"[{md(r['name'])}]({r['url']})" for r in sap)]
-    return {}, {"recent": "\n".join(recent), "new": f"**New in the last 30 days:** {fresh}" if fresh else "",
-                "featured": "\n".join(table)}
+        tail.append("**SAP ABAP practice** &nbsp; " + " · ".join(
+            f"[{md(r['name'])}]({r['url']})" for r in sap))
+    return {}, {"featured": "\n\n".join(blocks), "recent": "\n\n".join(tail)}
 
 
 def stats_section(data, config, now):
     calendar = data["year"]["contributionCalendar"]
     days = calendar_days(data)
     own = [r for r in data["repositories"]["nodes"] if not r["isFork"]]
-    total = calendar["totalContributions"]
     current, longest = streaks(days, now.date().isoformat())
     active = sum(1 for _, n in days if n)
-    best = max(days, key=lambda d: d[1], default=("", 0))
-    langs = languages(own)
-    month_total = data["month"]["contributionCalendar"]["totalContributions"]
-    return {
-        "stats.svg": card(420, 188, "GitHub statistics", tiles([
-            (total, "contributions, last year"), (month_total, f"contributions in {now:%B}"),
-            (data["publicRepos"]["totalCount"], "public repositories"), (active, "active days, last year")])),
-        "streak.svg": card(420, 188, "Streaks", tiles([
-            (f"{current}d", "current streak"), (f"{longest}d", "longest streak, last year"),
-            (best[1], "most in one day"), (f"{dt.date.fromisoformat(best[0]):%d %b}" if best[1] else "-", "busiest day")])),
-        "languages.svg": language_card(langs),
-        "milestones.svg": card(420, 188, "Milestones", tiles([
-            (len(langs), "languages in public code"),
-            (len({d[:7] for d, n in days if n}), "active months, last year"),
-            (sum(1 for r in own if local(r["pushedAt"]).strftime("%Y-%m") == f"{now:%Y-%m}"), "repositories pushed this month"),
-            (sum(r["stargazerCount"] for r in own), "stars earned")])),
-        "activity.svg": graph_card(calendar["weeks"], total),
-    }, {}
+    summary = (f"{calendar['totalContributions']} contributions in the past year · {active} active days · "
+               f"longest streak {longest} day{'s' if longest != 1 else ''} · current {current}")
+    return {**themed("year", year_svg, calendar["weeks"], summary),
+            **themed("languages", languages_svg, languages(own))}, {}
 
 
 SECTIONS = {"profile": profile_section, "activity": activity_section, "repos": repos_section, "stats": stats_section}
@@ -379,7 +328,7 @@ def main():
         now = dt.datetime.fromisoformat(data["now"])
     else:
         now = dt.datetime.now(TZ)
-        data = fetch(now, "profile" in wanted)
+        data = fetch(now)
 
     # Which repositories have a GitHub Pages site is only exposed by the REST API.
     if not args.data and "repos" in wanted:

@@ -13,10 +13,14 @@
     "weather"
   ],
   "descriptions": {
-    "discover-hosur": "Source-backed guide to Hosur with an interactive map",
+    "discover-hosur": "A source-backed guide to Hosur, with its history, places and an interactive map.",
     "weather": "Dockerised weather dashboard",
     "ReactGame": "3D game experiment with Three.js and Rapier",
-    "aiot-smart-home": "Smart home control, energy monitoring and automation"
+    "aiot-smart-home": "Smart home control, energy monitoring and automation",
+    "duchamp-tracker": "Watches HyperOS builds for the POCO X6 Pro 5G across regions, so I don't have to.",
+    "resume-builder": "Answer a few simple questions and leave with a finished resume as PDF or Word.",
+    "vision-board": "A scrapbook for goals: photographs, paper notes and tape on one page.",
+    "xo-after-dark": "A personal listening archive, made as an unofficial fan project."
   },
   "count_only_languages": {
     "selenium_method": [],
@@ -25,5 +29,15 @@
       "JavaScript",
       "CSS"
     ]
+  },
+  "titles": {
+    "resume-builder": "Resume Builder",
+    "vision-board": "Vision Board",
+    "duchamp-tracker": "Duchamp Tracker",
+    "xo-after-dark": "XO After Dark",
+    "discover-hosur": "Discover Hosur",
+    "tesla_roadster": "Canyon Drive",
+    "weather": "Atmosphere",
+    "aiot-smart-home": "AIoT Smart Home"
   }
 }
