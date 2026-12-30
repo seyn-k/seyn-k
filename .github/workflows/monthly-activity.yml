@@ -1,0 +1,33 @@
+name: Monthly activity
+
+on:
+  schedule:
+    - cron: "35 18 * * *"   # 00:05 India time, every day
+    - cron: "7 3 1 * *"   # extra run on the 1st of each month
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - profile.json
+      - scripts/**
+      - .github/workflows/monthly-activity.yml
+
+# Commits made with GITHUB_TOKEN never start new workflow runs, so this cannot loop.
+permissions:
+  contents: write
+
+concurrency:
+  group: monthly-activity
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh and publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/publish.sh activity

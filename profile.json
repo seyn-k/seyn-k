@@ -1,0 +1,11 @@
+{
+  "exclude": ["ToDo-app", "million-dollar-app", "Fake_acc", "test_amazon"],
+  "pinned": ["resume-builder", "vision-board"],
+  "no_live": ["weather"],
+  "descriptions": {
+    "discover-hosur": "Source-backed guide to Hosur with an interactive map",
+    "weather": "Dockerised weather dashboard",
+    "ReactGame": "3D game experiment with Three.js and Rapier",
+    "aiot-smart-home": "Smart home control, energy monitoring and automation"
+  }
+}
