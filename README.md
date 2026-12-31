@@ -125,27 +125,18 @@ I'm Senthil, a developer with a B.Tech in Artificial Intelligence and Data Scien
 <img src="assets/month.svg" width="100%" alt="Bar chart of contributions for each day of the current month" />
 
 <!--month:start-->
-**December 2026: where the commits went**
-
-| Repository | Commits |
-|:--|--:|
-| [duchamp-tracker](https://github.com/seyn-k/duchamp-tracker) | 20 |
-| [vision-board](https://github.com/seyn-k/vision-board) | 14 |
-| [xo-after-dark](https://github.com/seyn-k/xo-after-dark) | 8 |
-| [resume-builder](https://github.com/seyn-k/resume-builder) | 4 |
-| [discover-hosur](https://github.com/seyn-k/discover-hosur) | 4 |
-| [weather](https://github.com/seyn-k/weather) | 1 |
+_No public commits yet in January 2027. New ones will appear here._
 
 **Six-month trend**
 
 | Month | Contributions | |
 |:--|--:|:--|
-| Jul 2026 | 0 |  |
 | Aug 2026 | 0 |  |
 | Sep 2026 | 0 |  |
 | Oct 2026 | 0 |  |
 | Nov 2026 | 0 |  |
 | Dec 2026 | 66 | ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇ |
+| Jan 2027 | 0 |  |
 <!--month:end-->
 
 <img src="assets/divider.svg" width="100%" alt="" />
