@@ -87,7 +87,7 @@ I'm Senthil, a developer with a B.Tech in Artificial Intelligence and Data Scien
 ## What I'm working on
 
 <!--recent:start-->
-- [**duchamp-tracker**](https://github.com/seyn-k/duchamp-tracker) · HyperOS internal and release build tracker for POCO X6 Pro 5G / Redmi K70E (duchamp) <sub>updated 30 Dec 2026</sub>
+- [**duchamp-tracker**](https://github.com/seyn-k/duchamp-tracker) · HyperOS internal and release build tracker for POCO X6 Pro 5G / Redmi K70E (duchamp) <sub>updated 31 Dec 2026</sub>
 - [**xo-after-dark**](https://github.com/seyn-k/xo-after-dark) · XO AFTER DARK: a personal listening archive. Unofficial fan project. <sub>updated 29 Dec 2026</sub>
 - [**resume-builder**](https://github.com/seyn-k/resume-builder) · Free guided resume builder: answer simple questions, download PDF or Word <sub>updated 24 Dec 2026</sub>
 - [**vision-board**](https://github.com/seyn-k/vision-board) · A scrapbook-style digital vision board <sub>updated 24 Dec 2026</sub>
