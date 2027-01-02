@@ -87,11 +87,11 @@ I'm Senthil, a developer with a B.Tech in Artificial Intelligence and Data Scien
 ## What I'm working on
 
 <!--recent:start-->
+- [**tesla_roadster**](https://github.com/seyn-k/tesla_roadster) · tesla roadster made with three.js! <sub>updated 01 Jan 2027</sub>
 - [**duchamp-tracker**](https://github.com/seyn-k/duchamp-tracker) · HyperOS internal and release build tracker for POCO X6 Pro 5G / Redmi K70E (duchamp) <sub>updated 01 Jan 2027</sub>
 - [**xo-after-dark**](https://github.com/seyn-k/xo-after-dark) · XO AFTER DARK: a personal listening archive. Unofficial fan project. <sub>updated 29 Dec 2026</sub>
 - [**resume-builder**](https://github.com/seyn-k/resume-builder) · Free guided resume builder: answer simple questions, download PDF or Word <sub>updated 24 Dec 2026</sub>
 - [**vision-board**](https://github.com/seyn-k/vision-board) · A scrapbook-style digital vision board <sub>updated 24 Dec 2026</sub>
-- [**discover-hosur**](https://github.com/seyn-k/discover-hosur) · Source-backed guide to Hosur with an interactive map <sub>updated 15 Dec 2026</sub>
 <!--recent:end-->
 
 <!--new:start-->
@@ -163,10 +163,10 @@ _No public commits yet in January 2027. New ones will appear here._
 |:--|:--|:--|:--|
 | **resume-builder** | Free guided resume builder: answer simple questions, download PDF or Word | TypeScript, CSS | [Code](https://github.com/seyn-k/resume-builder) · [Live](https://seyn-k.github.io/resume-builder/) |
 | **vision-board** | A scrapbook-style digital vision board | TypeScript, CSS | [Code](https://github.com/seyn-k/vision-board) · [Live](https://seyn-k.github.io/vision-board/) |
+| **tesla_roadster** | tesla roadster made with three.js! | TypeScript, CSS | [Code](https://github.com/seyn-k/tesla_roadster) · [Live](https://seyn-k.github.io/tesla_roadster/) |
 | **duchamp-tracker** | HyperOS internal and release build tracker for POCO X6 Pro 5G / Redmi K70E (duchamp) | HTML, JavaScript | [Code](https://github.com/seyn-k/duchamp-tracker) · [Live](https://seyn-k.github.io/duchamp-tracker/) |
 | **xo-after-dark** | XO AFTER DARK: a personal listening archive. Unofficial fan project. | JavaScript, CSS | [Code](https://github.com/seyn-k/xo-after-dark) · [Live](https://seyn-k.github.io/xo-after-dark/) |
 | **discover-hosur** | Source-backed guide to Hosur with an interactive map | TypeScript, CSS | [Code](https://github.com/seyn-k/discover-hosur) · [Live](https://seyn-k.github.io/discover-hosur/) |
-| **weather** | Dockerised weather dashboard | TypeScript, CSS | [Code](https://github.com/seyn-k/weather) |
 
 **SAP ABAP practice:** [managed_hotel](https://github.com/seyn-k/managed_hotel) · [Unamaged_hotel](https://github.com/seyn-k/Unamaged_hotel) · [Unmanaged_Bill](https://github.com/seyn-k/Unmanaged_Bill) · [Library-SAP](https://github.com/seyn-k/Library-SAP) · [managed-STU](https://github.com/seyn-k/managed-STU) · [Unmanaged-SAP](https://github.com/seyn-k/Unmanaged-SAP) · [SAP](https://github.com/seyn-k/SAP)
 <!--featured:end-->
